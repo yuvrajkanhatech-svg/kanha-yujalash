@@ -1,57 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Contact | Kanha Kredit</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <a href="index.html" class="logo-container">
-        <img src="1792573406918.png" alt="Logo" class="logo-img">
-        <h2>Kanha Kredit</h2>
+
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
     </a>
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Loan Products</a></li>
-            <li><a href="team.html">Leadership</a></li>
-            <li><a href="about.html">About & Stats</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-        </ul>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About & Team</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers & ESG</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html" class="active">Contact Us</a>
     </nav>
-</header>
+  </header>
 
-<section class="section">
-    <h2 class="section-title">Corporate Headquarters</h2>
-    <div class="text-box" style="text-align: center;">
-        <h3>Kanha Yujalash Pvt. Ltd.</h3>
-        <p>Agrawal House, Dongargarh<br>Rajnandgaon, Chhattisgarh 491441, India</p>
-        <br>
-        <p><strong>Official Phone:</strong> +91 8109010056</p>
-        <p><strong>Corporate Email:</strong> kanhayujalash@gmail.com</p>
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About & Leadership</a>
+    <a href="services.html">Products & Services</a>
+    <a href="customers.html">Customers & ESG</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html" class="active">Contact Us</a>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>Get in Touch With Us</h2>
+        <p>We are here to assist customers, lending partners, and institutional inquiries.</p>
+      </div>
+      <div class="gold-strip">Contact Kanha Yujalash</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-badge">🏢</div>
+        <h3>Registered Office</h3>
+        <p>Shop Number 01, Ward Number 16,<br>Dongargarh, District Rajnandgaon,<br>Chhattisgarh, India</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">📞</div>
+        <h3>Customer Helpline</h3>
+        <p><strong>Phone:</strong> +91 8109010056<br><strong>Email:</strong> kanhayujalash@gmail.com<br><strong>Hours:</strong> Mon - Sat, 9:30 AM to 6:30 PM</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">⚖️</div>
+        <h3>Grievance Redressal</h3>
+        <p><strong>Nodal Officer:</strong> Yuvraj Dewangan (CEO)<br><strong>Email:</strong> kanhayujalash@gmail.com<br><strong>Resolution TAT:</strong> Within 7 Working Days</p>
+      </div>
     </div>
 
-    <h2 class="section-title">Direct Board Contacts</h2>
-    <div class="grid-container">
-        <div class="card">
-            <h3>Yuvraj Dewangan</h3><h4>CEO</h4>
-            <p>Email: ceo@kanhakredit.com</p>
-        </div>
-        <div class="card">
-            <h3>Laxminarayan Sahu</h3><h4>COO</h4>
-            <p>Email: coo@kanhakredit.com</p>
-        </div>
-        <div class="card">
-            <h3>Shubham Yadav</h3><h4>CTO</h4>
-            <p>Email: cto@kanhakredit.com</p>
-        </div>
-        <div class="card">
-            <h3>Jagmohan Dewangan</h3><h4>CFO</h4>
-            <p>Email: cfo@kanhakredit.com</p>
-        </div>
+    <div class="form-box" style="margin-top: 40px;">
+      <h3>Send Us a Message</h3>
+      <p>Have a question about our corporate services or partnerships? Write to us directly.</p>
+      <form onsubmit="sendContactMsg(event)">
+        <div class="form-group"><input type="text" id="cName" placeholder="Your Full Name*" required></div>
+        <div class="form-group"><input type="tel" id="cPhone" placeholder="Mobile Number*" required></div>
+        <div class="form-group"><input type="email" id="cEmail" placeholder="Email Address"></div>
+        <div class="form-group"><textarea id="cMsg" rows="4" placeholder="How can we help you?*" required></textarea></div>
+        <button type="submit" class="btn-dark">Send Message</button>
+      </form>
     </div>
-</section>
-<footer><p>&copy; 2026 Kanha Yujalash Pvt. Ltd.</p></footer>
+  </div>
+
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
+    </div>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+    function sendContactMsg(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value;
+      const phone = document.getElementById('cPhone').value;
+      const msg = document.getElementById('cMsg').value;
+      const subject = encodeURIComponent("Website Inquiry from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nPhone: " + phone + "\nMessage:\n" + msg);
+      window.location.href = "mailto:kanhayujalash@gmail.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
 </body>
 </html>
