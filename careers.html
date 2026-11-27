@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About & Team</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers & ESG</a>
+      <a href="careers.html" class="active">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About & Leadership</a>
+    <a href="services.html">Products & Services</a>
+    <a href="customers.html">Customers & ESG</a>
+    <a href="careers.html" class="active">Careers</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>Our Business is About Transforming Lives, Including Our Own</h2>
+        <p>Join a people-driven financial services organization where your field and digital skills create real impact.</p>
+      </div>
+      <div class="gold-strip">Careers at Kanha Yujalash</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-badge">🎓</div>
+        <h3>Training</h3>
+        <p>Structured classroom and field induction training covering credit assessment, digital tools, and ethical customer service.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">💡</div>
+        <h3>Growth</h3>
+        <p>Focus on grooming in-house talent and building future branch and territory leaders from within.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">⚡</div>
+        <h3>Empowerment</h3>
+        <p>Modern mobile tools and clear processes that empower field officers to serve customers efficiently.</p>
+      </div>
+    </div>
+
+    <div class="form-box" style="margin-top: 40px;">
+      <h3>JOB APPLICATIONS</h3>
+      <p>Looking for a satisfying career in financial services? Fill out the form below to connect with our HR team.</p>
+      <form onsubmit="submitJobForm(event)">
+        <div class="form-group"><input type="text" id="appName" placeholder="Full Name*" required></div>
+        <div class="form-group"><input type="tel" id="appPhone" placeholder="Mobile Number*" required></div>
+        <div class="form-group"><input type="email" id="appEmail" placeholder="Email Address*" required></div>
+        <div class="form-group"><input type="text" id="appCity" placeholder="Your City / Town Name*" required></div>
+        <div class="form-group">
+          <select id="appRole" required>
+            <option value="">Select Department / Role*</option>
+            <option value="Customer Relationship Officer (Field)">Customer Relationship Officer (Field)</option>
+            <option value="Branch Operations & Credit">Branch Operations & Credit</option>
+            <option value="Digital & IT Support">Digital & IT Support</option>
+          </select>
+        </div>
+        <div class="form-group"><input type="text" id="appExp" placeholder="Total Experience (e.g., Fresher / 2 Years)*" required></div>
+        <div class="form-group"><textarea id="appBio" rows="3" placeholder="Tell us briefly about yourself*"></textarea></div>
+        <button type="submit" class="btn-dark">Submit Application via Email</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
+    </div>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+    function submitJobForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('appName').value;
+      const phone = document.getElementById('appPhone').value;
+      const city = document.getElementById('appCity').value;
+      const role = document.getElementById('appRole').value;
+      const exp = document.getElementById('appExp').value;
+      const subject = encodeURIComponent("Job Application: " + role + " - " + name);
+      const body = encodeURIComponent("Name: " + name + "\nPhone: " + phone + "\nCity: " + city + "\nRole: " + role + "\nExperience: " + exp);
+      window.location.href = "mailto:kanhayujalash@gmail.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
+</body>
+</html>
