@@ -1,42 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>About & Stats | Kanha Kredit</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Leadership | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <a href="index.html" class="logo-container">
-        <img src="1792573406918.png" alt="Logo" class="logo-img">
-        <h2>Kanha Kredit</h2>
+
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
     </a>
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Loan Products</a></li>
-            <li><a href="team.html">Leadership</a></li>
-            <li><a href="about.html">About & Stats</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-        </ul>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About & Team</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers & ESG</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
-</header>
+  </header>
 
-<section class="section">
-    <h2 class="section-title">Our Immense Impact</h2>
-    <div class="stats-board">
-        <div class="stat-box"><h2>15,000+</h2><p>Happy Customers</p></div>
-        <div class="stat-box"><h2>₹50 Cr+</h2><p>Total Disbursement</p></div>
-        <div class="stat-box"><h2>98%</h2><p>Approval Rate</p></div>
-        <div class="stat-box"><h2>24/7</h2><p>Customer Support</p></div>
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About & Leadership</a>
+    <a href="services.html">Products & Services</a>
+    <a href="customers.html">Customers & ESG</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>About Kanha Yujalash</h2>
+        <p>Driven by integrity, field expertise, and modern financial technology.</p>
+      </div>
+      <div class="gold-strip">Enabling Responsible Financial Access</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="lead-text">
+      <strong>Kanha Yujalash Private Limited</strong> (Udyam Registration: <strong>UDYAM-CG-15-0041488</strong>) is headquartered in Dongargarh, Rajnandgaon, Chhattisgarh. Founded by professionals with hands-on experience in microfinance, rural field operations, and financial technology, we bridge the gap between regulated lending institutions and underserved borrowers.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To simplify credit discovery, documentation, and doorstep financial support for households, salaried individuals, and small entrepreneurs.</p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To build a trusted, compliant, and technology-first corporate financial distribution network across Central India.</p>
+      </div>
+      <div class="card">
+        <h3>Core Values</h3>
+        <p>Transparency in communication, strict adherence to RBI digital lending guidelines, and customer-first service.</p>
+      </div>
     </div>
 
-    <h2 class="section-title">Legal Compliance & Security</h2>
-    <div class="text-box">
-        <h3>Government Registered & Highly Secure</h3>
-        <p>Kanha Yujalash Pvt. Ltd. is fully registered under MSME Udyam (UDYAM-CG-15-0041488). We operate under strict corporate guidelines as a premium Lending Service Provider (LSP). We are committed to RBI's fair practices code. Your data on the Kanha Kredit app is protected with bank-grade 256-bit encryption. We don't just provide loans; we provide absolute peace of mind and impenetrable data security for our elite customer base.</p>
+    <div style="margin-top: 50px;">
+      <h2 class="section-title">Leadership & Founding Team</h2>
+      <div class="gold-line"></div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge">YD</div>
+          <h3>Yuvraj Dewangan</h3>
+          <p><strong>Director & Chief Executive Officer (CEO)</strong></p>
+          <p style="margin-top:8px;">Leads corporate strategy, lender partnerships, and field operations with deep domain experience in microfinance and retail credit.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">JD</div>
+          <h3>Jagmohan Dewangan</h3>
+          <p><strong>Director & Chief Financial Officer (CFO)</strong></p>
+          <p style="margin-top:8px;">Oversees corporate finance, accounting governance, regulatory compliance, and capital management.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">LS</div>
+          <h3>Laxminarayan Sahu</h3>
+          <p><strong>Co-Founder & Chief Operating Officer (COO)</strong></p>
+          <p style="margin-top:8px;">Manages branch operations, credit underwriting coordination, and customer relationship teams across territories.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">SY</div>
+          <h3>Shubham Yadav</h3>
+          <p><strong>Co-Founder & Chief Technology Officer (CTO)</strong></p>
+          <p style="margin-top:8px;">Spearheads digital infrastructure, API integrations, data security, and automated workflow systems.</p>
+        </div>
+      </div>
     </div>
-</section>
-<footer><p>&copy; 2026 Kanha Yujalash Pvt. Ltd.</p></footer>
+  </div>
+
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
+    </div>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+  </script>
 </body>
 </html>
