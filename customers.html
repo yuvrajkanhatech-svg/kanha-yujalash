@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers & ESG Governance | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About & Team</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html" class="active">Customers & ESG</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About & Leadership</a>
+    <a href="services.html">Products & Services</a>
+    <a href="customers.html" class="active">Customers & ESG</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>Meet Our Customers</h2>
+        <p>Our customers may run small businesses, but their collective impact on local families and the economy is huge.</p>
+      </div>
+      <div class="gold-strip">Empowering Grassroots Entrepreneurs</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="section-title">Customer Impact Stories</h2>
+    <div class="gold-line"></div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-badge">🏪</div>
+        <h3>Retail & Kirana Store Owners</h3>
+        <p>Supporting neighborhood grocery and general store owners in Rajnandgaon and Dongargarh with timely inventory working capital.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🍲</div>
+        <h3>Food & Small Trade Enterprises</h3>
+        <p>Helping local food vendors and women-led micro-enterprises expand their daily production and customer reach.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🛠️</div>
+        <h3>Artisans & Service Providers</h3>
+        <p>Providing structured equipment and vehicle loans so self-employed technicians and drivers can own their livelihood assets.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+      <h2 class="section-title">Environmental, Social & Governance (ESG)</h2>
+      <div class="gold-line"></div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Environmental Responsibility</h3>
+          <p>100% paperless digital KYC and e-documentation workflows significantly reduce paper consumption across our operations.</p>
+        </div>
+        <div class="card">
+          <h3>Social Inclusion</h3>
+          <p>Focused financial literacy and formal credit access for first-time borrowers and rural/semi-urban households.</p>
+        </div>
+        <div class="card">
+          <h3>Corporate Governance</h3>
+          <p>Zero hidden charges, strict adherence to RBI Digital Lending Guidelines, Fair Practice Code, and transparent grievance redressal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
+    </div>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
