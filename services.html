@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products & Services | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About & Team</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="customers.html">Customers & ESG</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About & Leadership</a>
+    <a href="services.html" class="active">Products & Services</a>
+    <a href="customers.html">Customers & ESG</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>Financial Solutions for Enterprising Families & Businesses</h2>
+        <p>Structured credit facilitation through regulated Banks and NBFC partners.</p>
+      </div>
+      <div class="gold-strip">Our Credit & Financial Verticals</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid-3">
+      <div class="card">
+        <h3>Business & MSME Loans</h3>
+        <p>Working capital and expansion funding tailored for shopkeepers, traders, and micro-enterprises.</p>
+      </div>
+      <div class="card">
+        <h3>Personal Loans</h3>
+        <p>Quick, transparent personal finance solutions for salaried and self-employed individuals.</p>
+      </div>
+      <div class="card">
+        <h3>Home Loan & LAP</h3>
+        <p>Housing finance and Loan Against Property (Micro LAP) with flexible repayment tenures.</p>
+      </div>
+      <div class="card">
+        <h3>Two-Wheeler & Vehicle Finance</h3>
+        <p>Easy financing assistance for new and pre-owned two-wheelers and commercial mobility.</p>
+      </div>
+      <div class="card">
+        <h3>Gold Loans</h3>
+        <p>Instant liquidity against gold ornaments through secure partner branches with minimal documentation.</p>
+      </div>
+      <div class="card">
+        <h3>Instant Short-Term Credit</h3>
+        <p>Small-ticket, rapid-disbursal digital credit solutions for urgent household or business needs.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px;">
+      <h2 class="section-title">Digital Process & Technology Framework</h2>
+      <div class="gold-line"></div>
+      <p class="lead-text">We combine field-level relationship management with automated verification workflows to ensure speed, accuracy, and compliance.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge">⚡</div>
+          <h3>Origination & Digital KYC</h3>
+          <p>Paperless customer onboarding with real-time PAN, Aadhaar, and bank account verification.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">🛡️</div>
+          <h3>Credit Bureau & Risk Check</h3>
+          <p>Automated credit bureau evaluation and cash-flow assessment to match borrowers with the right lender.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">📊</div>
+          <h3>Process Control & Support</h3>
+          <p>End-to-end application tracking, transparent Key Fact Statement (KFS) disclosure, and post-disbursal support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
+    </div>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
