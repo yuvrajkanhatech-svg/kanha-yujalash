@@ -1,370 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About &amp; Leadership | Kanha Yujalash Private Limited</title>
-  <meta name="description" content="Learn about Kanha Yujalash Private Limited, our corporate governance, and our leadership team led by Managing Director Rajesh Kumar Dewangan." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    .leadership-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .leader-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 1.75rem;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .leader-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-    }
-    .leader-card.md-highlight {
-      border: 1.5px solid #0f2942;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-      grid-column: 1 / -1;
-    }
-    .leader-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .leader-avatar {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
-      background: #0f2942;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      letter-spacing: 0.5px;
-    }
-    .md-highlight .leader-avatar {
-      background: linear-gradient(135deg, #0f2942 0%, #1e40af 100%);
-      width: 66px;
-      height: 66px;
-      font-size: 1.4rem;
-    }
-    .leader-role-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #1d4ed8;
-      background: #eff6ff;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.25rem;
-    }
-    .leader-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 0;
-    }
-    .leader-qual {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #475569;
-      margin: 0;
-    }
-    .leader-bio {
-      font-size: 0.94rem;
-      line-height: 1.65;
-      color: #334155;
-      margin: 0.25rem 0 0;
-    }
-    .leader-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: auto;
-      padding-top: 0.5rem;
-    }
-    .leader-tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-    .corp-info-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .corp-info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .corp-item span {
-      display: block;
-      font-size: 0.8rem;
-      color: #64748b;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .corp-item strong {
-      font-size: 0.98rem;
-      color: #0f172a;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Leadership | Kanha Yujalash Pvt. Ltd.</title>
+  <link rel="icon" href="1792573406918.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Header -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="brand">
-        <img src="1792573406918.png" alt="Kanha Yujalash Private Limited Logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">Kanha Yujalash</span>
-          <span class="brand-sub">Private Limited</span>
-        </div>
-      </a>
-      <button class="menu-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About &amp; Leadership</a>
-        <a href="services.html">Services</a>
-        <a href="customers.html">Customers &amp; ESG</a>
-        <a href="careers.html">Careers</a>
-        <a href="contact.html" class="nav-cta">Contact Us</a>
-      </nav>
-    </div>
+  <header>
+    <button class="menu-btn" onclick="toggleDrawer()">☰</button>
+    <a href="index.html" class="brand-logo">
+      <img src="1792573406918.png" alt="Kanha Yujalash Logo">
+      <span>KANHA YUJALASH</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About & Team</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers & ESG</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
   </header>
 
-  <!-- Page Hero -->
-  <section class="page-hero" style="background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%); color: #ffffff; padding: 4rem 0 3.5rem;">
-    <div class="container">
-      <span style="display:inline-block; background:rgba(255,255,255,0.14); padding:0.3rem 0.85rem; border-radius:999px; font-size:0.82rem; font-weight:600; margin-bottom:0.75rem;">Corporate Overview &amp; Governance</span>
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:2.25rem; margin:0 0 0.75rem;">About Kanha Yujalash Private Limited</h1>
-      <p style="max-width:720px; font-size:1.05rem; line-height:1.65; color:#e2e8f0; margin:0;">
-        Headquartered in Dongargarh, Rajnandgaon (Chhattisgarh), we are a Udyam-registered corporate financial services and digital credit facilitation company dedicated to empowering MSMEs, salaried professionals, and enterprising households across Central India.
-      </p>
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>KANHA YUJALASH</strong>
+      <button class="menu-btn" onclick="toggleDrawer()">✕</button>
     </div>
-  </section>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About & Leadership</a>
+    <a href="services.html">Products & Services</a>
+    <a href="customers.html">Customers & ESG</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
 
-  <!-- Mission & Corporate Credentials -->
-  <section style="padding: 3.5rem 0;">
-    <div class="container">
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-        <div>
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif; color:#0f172a; margin-top:0;">Our Vision &amp; Approach</h2>
-          <p style="color:#334155; line-height:1.7;">
-            Kanha Yujalash Private Limited bridges the last-mile credit gap by connecting underserved borrowers with regulated Banks and NBFCs. By combining grassroots microfinance expertise with 100% digital KYC, transparent Key Fact Statement (KFS) disclosures, and responsible underwriting support, we ensure ethical and timely financial access.
-          </p>
-        </div>
-        <div>
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif; color:#0f172a; margin-top:0;">Governance &amp; Compliance</h2>
-          <p style="color:#334155; line-height:1.7;">
-            We operate strictly under RBI digital lending and Lending Service Provider (LSP) / Direct Selling Agent (DSA) compliance standards—maintaining zero upfront hidden fees, strict data privacy controls, and direct bank-to-customer loan disbursements.
-          </p>
-        </div>
+  <div class="hero-section">
+    <div class="hero-card">
+      <div class="hero-banner-content">
+        <h2>About Kanha Yujalash</h2>
+        <p>Driven by integrity, field expertise, and modern financial technology.</p>
       </div>
+      <div class="gold-strip">Enabling Responsible Financial Access</div>
+    </div>
+  </div>
 
-      <!-- Corporate Registration Strip -->
-      <div class="corp-info-box">
-        <h3 style="margin:0; font-family:'Plus Jakarta Sans',sans-serif; color:#0f2942; font-size:1.1rem;">Corporate &amp; Registration Details</h3>
-        <div class="corp-info-grid">
-          <div class="corp-item">
-            <span>Legal Entity</span>
-            <strong>Kanha Yujalash Private Limited</strong>
-          </div>
-          <div class="corp-item">
-            <span>Corporate Identification (CIN)</span>
-            <strong>U70200CT2026PTC021283</strong>
-          </div>
-          <div class="corp-item">
-            <span>Udyam Registration</span>
-            <strong>UDYAM-CG-15-0041488</strong>
-          </div>
-          <div class="corp-item">
-            <span>Registered Office</span>
-            <strong>Shop No. 01, Ward No. 16, Dongargarh, Rajnandgaon, CG</strong>
-          </div>
-        </div>
+  <div class="container">
+    <p class="lead-text">
+      <strong>Kanha Yujalash Private Limited</strong> (Udyam Registration: <strong>UDYAM-CG-15-0041488</strong>) is headquartered in Dongargarh, Rajnandgaon, Chhattisgarh. Founded by professionals with hands-on experience in microfinance, rural field operations, and financial technology, we bridge the gap between regulated lending institutions and underserved borrowers.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To simplify credit discovery, documentation, and doorstep financial support for households, salaried individuals, and small entrepreneurs.</p>
       </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To build a trusted, compliant, and technology-first corporate financial distribution network across Central India.</p>
+      </div>
+      <div class="card">
+        <h3>Core Values</h3>
+        <p>Transparency in communication, strict adherence to RBI digital lending guidelines, and customer-first service.</p>
+      </div>
+    </div>
 
-      <!-- Leadership Team Section -->
-      <div style="margin-top: 4rem;">
-        <span style="color:#1d4ed8; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em;">Executive Leadership</span>
-        <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.9rem; color:#0f172a; margin:0.35rem 0 0.5rem;">Board &amp; Management Team</h2>
-        <p style="color:#475569; max-width:720px; margin:0;">
-          Guided by seasoned leadership combining deep grassroots microfinance execution, corporate discipline, and modern fintech engineering.
-        </p>
-
-        <div class="leadership-grid">
-
-          <!-- Managing Director Card -->
-          <div class="leader-card md-highlight">
-            <div class="leader-header">
-              <div class="leader-avatar">RD</div>
-              <div>
-                <span class="leader-role-badge">Managing Director (MD)</span>
-                <h3 class="leader-name">Rajesh Kumar Dewangan</h3>
-                <p class="leader-qual">Graduate &bull; 6+ Years in Microfinance &bull; Ex-Senior Electrician, Atlas Copco (3 Years)</p>
-              </div>
-            </div>
-            <p class="leader-bio">
-              As Managing Director, Rajesh Kumar Dewangan spearheads overall corporate governance, strategic direction, and all core business functions of Kanha Yujalash Private Limited. He leads and mentors the executive C-suite team—comprising the CEO, CFO, COO, and CTO—ensuring aligned execution across institutional partnerships, compliance, and growth. Bringing 6 years of hands-on experience in the microfinance industry alongside 3 years of disciplined industrial experience as a Senior Electrician at Atlas Copco, he blends grassroots credit insight with structured operational precision.
-            </p>
-            <div class="leader-tags">
-              <span class="leader-tag">Overall Corporate Leadership</span>
-              <span class="leader-tag">C-Suite Supervision (CEO, CFO, COO, CTO)</span>
-              <span class="leader-tag">6 Yrs Microfinance</span>
-              <span class="leader-tag">Atlas Copco Alumnus</span>
-            </div>
-          </div>
-
-          <!-- CEO Card -->
-          <div class="leader-card">
-            <div class="leader-header">
-              <div class="leader-avatar">YD</div>
-              <div>
-                <span class="leader-role-badge">Director &amp; Chief Executive Officer (CEO)</span>
-                <h3 class="leader-name">Yuvraj Dewangan</h3>
-                <p class="leader-qual">Commerce Background &bull; Microfinance &amp; Sales Leadership</p>
-              </div>
-            </div>
-            <p class="leader-bio">
-              Leads business strategy, lender onboarding, and digital product vision for Kanha Yujalash Private Limited, drawing on extensive field experience in Joint Liability Group (JLG) lending, retail credit sourcing, and customer relationship management.
-            </p>
-            <div class="leader-tags">
-              <span class="leader-tag">Business Strategy</span>
-              <span class="leader-tag">Lender Partnerships</span>
-              <span class="leader-tag">Fintech Execution</span>
-            </div>
-          </div>
-
-          <!-- CFO Card -->
-          <div class="leader-card">
-            <div class="leader-header">
-              <div class="leader-avatar">JD</div>
-              <div>
-                <span class="leader-role-badge">Director &amp; Chief Financial Officer (CFO)</span>
-                <h3 class="leader-name">Jagmohan Dewangan</h3>
-                <p class="leader-qual">Finance, Governance &amp; Risk Oversight</p>
-              </div>
-            </div>
-            <p class="leader-bio">
-              Oversees financial planning, corporate accounting, statutory compliance, and treasury management to maintain transparent audit standards and sustainable unit economics across all credit verticals.
-            </p>
-            <div class="leader-tags">
-              <span class="leader-tag">Financial Governance</span>
-              <span class="leader-tag">Statutory Compliance</span>
-              <span class="leader-tag">Risk Control</span>
-            </div>
-          </div>
-
-          <!-- COO Card -->
-          <div class="leader-card">
-            <div class="leader-header">
-              <div class="leader-avatar">LS</div>
-              <div>
-                <span class="leader-role-badge">Chief Operating Officer (COO)</span>
-                <h3 class="leader-name">Laxminarayan Sahu</h3>
-                <p class="leader-qual">B.Com &bull; 3+ Years Microfinance Operations</p>
-              </div>
-            </div>
-            <p class="leader-bio">
-              Directs day-to-day field operations, branch workflows, customer verification standards, and partner coordination, ensuring seamless loan processing and high portfolio quality across regional clusters.
-            </p>
-            <div class="leader-tags">
-              <span class="leader-tag">Field Operations</span>
-              <span class="leader-tag">Credit Quality</span>
-              <span class="leader-tag">Process Management</span>
-            </div>
-          </div>
-
-          <!-- CTO Card -->
-          <div class="leader-card">
-            <div class="leader-header">
-              <div class="leader-avatar">SY</div>
-              <div>
-                <span class="leader-role-badge">Chief Technology Officer (CTO)</span>
-                <h3 class="leader-name">Shubham Yadav</h3>
-                <p class="leader-qual">Technology Architecture &amp; Information Security</p>
-              </div>
-            </div>
-            <p class="leader-bio">
-              Heads platform engineering, API integrations with partner Banks and NBFCs, digital KYC infrastructure, and cybersecurity compliance to deliver a fast, reliable, and secure lending experience.
-            </p>
-            <div class="leader-tags">
-              <span class="leader-tag">API &amp; Platform Tech</span>
-              <span class="leader-tag">Data Security</span>
-              <span class="leader-tag">Digital Infrastructure</span>
-            </div>
-          </div>
-
+    <div style="margin-top: 50px;">
+      <h2 class="section-title">Leadership & Founding Team</h2>
+      <div class="gold-line"></div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-badge">RD</div>
+          <h3>Rajesh Kumar Dewangan</h3>
+          <p><strong>Managing Director (MD)</strong></p>
+          <p style="margin-top:8px;">Graduate with 6 years of microfinance industry experience and 3 years as Senior Electrician at Atlas Copco. Leads all core company operations and provides executive leadership to the CEO, CFO, COO, and CTO.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">YD</div>
+          <h3>Yuvraj Dewangan</h3>
+          <p><strong>Director & Chief Executive Officer (CEO)</strong></p>
+          <p style="margin-top:8px;">Leads corporate strategy, lender partnerships, and field operations with deep domain experience in microfinance and retail credit.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">JD</div>
+          <h3>Jagmohan Dewangan</h3>
+          <p><strong>Director & Chief Financial Officer (CFO)</strong></p>
+          <p style="margin-top:8px;">Oversees corporate finance, accounting governance, regulatory compliance, and capital management.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">LS</div>
+          <h3>Laxminarayan Sahu</h3>
+          <p><strong>Co-Founder & Chief Operating Officer (COO)</strong></p>
+          <p style="margin-top:8px;">Manages branch operations, credit underwriting coordination, and customer relationship teams across territories.</p>
+        </div>
+        <div class="card">
+          <div class="icon-badge">SY</div>
+          <h3>Shubham Yadav</h3>
+          <p><strong>Co-Founder & Chief Technology Officer (CTO)</strong></p>
+          <p style="margin-top:8px;">Spearheads digital infrastructure, API integrations, data security, and automated workflow systems.</p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand" style="margin-bottom:0.75rem;">
-          <img src="1792573406918.png" alt="Kanha Yujalash Logo" class="brand-logo" />
-          <div class="brand-text">
-            <span class="brand-name" style="color:#ffffff;">Kanha Yujalash</span>
-            <span class="brand-sub" style="color:#94a3b8;">Private Limited</span>
-          </div>
-        </div>
-        <p style="font-size:0.9rem; color:#cbd5e1; line-height:1.6;">
-          Shop Number 01, Ward Number 16, Dongargarh, District Rajnandgaon, Chhattisgarh<br />
-          Udyam Reg: UDYAM-CG-15-0041488
-        </p>
-      </div>
-      <div>
-        <h4 style="color:#ffffff; margin-top:0;">Quick Links</h4>
-        <ul style="list-style:none; padding:0; margin:0; line-height:2;">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About &amp; Leadership</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="customers.html">Customers &amp; ESG</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 style="color:#ffffff; margin-top:0;">Contact</h4>
-        <p style="font-size:0.9rem; color:#cbd5e1; line-height:1.8;">
-          Phone: <a href="tel:+918109010056">+91 81090 10056</a><br />
-          Email: <a href="mailto:kanhayujalash@gmail.com">kanhayujalash@gmail.com</a>
-        </p>
-      </div>
+  <footer>
+    <div class="footer-top-bar">
+      <div><strong>Kanha Yujalash Pvt. Ltd.</strong><br><small>Corporate DSA & Financial Services</small></div>
+      <div><strong>Helpline: +91 8109010056</strong></div>
     </div>
-    <div class="footer-bottom" style="text-align:center; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.1); margin-top:2rem; font-size:0.85rem; color:#94a3b8;">
-      &copy; 2026 Kanha Yujalash Private Limited. All rights reserved.
+    <div class="footer-bottom">
+      Copyright © 2026 Kanha Yujalash Private Limited | Registered Office: Dongargarh, Rajnandgaon (C.G.)
     </div>
   </footer>
 
+  <script>
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('open');
+    }
+  </script>
 </body>
 </html>
