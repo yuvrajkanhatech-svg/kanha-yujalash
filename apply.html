@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kanha Kredit — Digital Lending & Financial App</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-mid: #475569;
+      --ink-light: #94a3b8;
+      --brand: #3730a3;
+      --brand-dark: #1e1b4b;
+      --brand-soft: #eef2ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --danger: #e11d48;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 82px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #065f46; }
+    .toast.error { background: #9f1239; }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(30, 27, 75, 0.22);
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: #fff;
+      color: var(--brand);
+      font-weight: 900;
+      font-size: 15px;
+      border-radius: 11px;
+      padding: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-title { font-size: 16px; font-weight: 800; }
+    .brand-sub { font-size: 10.5px; color: #c7d2fe; }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .tab-view { display: none; animation: fadeIn 0.25s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-card h2 { font-size: 19px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .hero-card p { font-size: 12.5px; color: #e0e7ff; line-height: 1.4; }
+
+    .cibil-pill {
+      background: #10b981;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cibil-center-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cibil-info h3 { font-size: 14.5px; font-weight: 800; color: #065f46; margin-bottom: 2px; }
+    .cibil-info p { font-size: 11.5px; color: #047857; }
+    .btn-cibil {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px 0 38px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--ink-light); }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .emi-link {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .cat-ico { font-size: 24px; margin-bottom: 5px; }
+    .cat-card h4 { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; }
+    .cat-card p { font-size: 10.5px; color: var(--ink-mid); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .lender-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .lender-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .lender-name { font-size: 15px; font-weight: 800; }
+    .lender-badge { background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+    .lender-desc { font-size: 12px; color: var(--ink-mid); margin-bottom: 12px; }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-green {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wallet-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .wallet-amt { font-size: 32px; font-weight: 900; color: #34d399; margin: 6px 0; }
+    .ref-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .ref-code { font-size: 16px; font-weight: 800; letter-spacing: 1px; color: #fde047; }
+    .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-wa { background: #25D366; color: #fff; border: none; padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .set-item {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .set-item:last-child { border-bottom: none; }
+    .set-left { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 45;
+    }
+    .nav-wrap { width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-light);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--brand); }
+    .nav-ico { font-size: 19px; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      height: 42px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .auth-tab { border: none; background: none; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--ink-mid); cursor: pointer; }
+    .auth-tab.active { background: #fff; color: var(--brand); }
+
+    .support-box {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .faq-a { font-size: 12px; color: var(--ink-mid); line-height: 1.45; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Notification</div>
+
+  <header class="app-header">
+    <a href="index.html" class="brand-box">
+      <div class="brand-logo">
+        <img src="1792573406918.png" alt="KK" onerror="this.style.display='none'; this.parentElement.innerHTML='KK';" />
+      </div>
+      <div>
+        <div class="brand-title">Kanha Kredit</div>
+        <div class="brand-sub">Secured by 256-bit Encryption</div>
+      </div>
+    </a>
+    <button class="btn-header" id="headerAuthBtn" onclick="openAuthModal('login')">Login</button>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: HOME -->
+    <section id="view-home" class="tab-view active">
+      <div class="hero-card">
+        <span class="hero-tag">• KANHA KREDIT</span>
+        <h2 id="homeWelcome">Welcome to Kanha Kredit!</h2>
+        <p>Instant Personal Loans, Business Loans, Credit Lines & Credit Cards — sab kuch ek app me.</p>
+      </div>
+
+      <div class="cibil-center-card">
+        <div class="cibil-info">
+          <h3>Check CIBIL Score Free</h3>
+          <p>2 minute me apna credit score janein.</p>
+        </div>
+        <button class="btn-cibil" onclick="openCibilModal()">Check Score →</button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search any lender (e.g. Axis, SBI, Poonawalla)..." oninput="handleSearch()" />
+      </div>
+
+      <div class="section-title">
+        <span>Categories</span>
+        <span class="emi-link" onclick="openEmiModal()">🧮 EMI Calculator</span>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card" onclick="handleApplyClick('Personal Loan')"><div class="cat-ico">💰</div><h4>Personal Loan</h4><p>28+ Top Lenders</p></div>
+        <div class="cat-card" onclick="handleApplyClick('Business Loan')"><div class="cat-ico">💼</div><h4>Business Loan</h4><p>MSME & Shopkeepers</p></div>
+        <div class="cat-card" onclick="handleApplyClick('Credit Line')"><div class="cat-ico">⚡</div><h4>Credit Line</h4><p>5 Instant Lines</p></div>
+        <div class="cat-card" onclick="handleApplyClick('Credit Card')"><div class="cat-ico">💳</div><h4>Credit Card</h4><p>23+ Top Cards</p></div>
+      </div>
+
+      <div class="section-title"><span>Top Recommended Lenders</span></div>
+      <div class="filter-row">
+        <button class="filter-pill active" onclick="filterHomeLenders('All', this)">All Top</button>
+        <button class="filter-pill" onclick="filterHomeLenders('Personal Loan', this)">Personal Loan</button>
+        <button class="filter-pill" onclick="filterHomeLenders('Business Loan', this)">Business Loan</button>
+        <button class="filter-pill" onclick="filterHomeLenders('Credit Line', this)">Credit Line</button>
+        <button class="filter-pill" onclick="filterHomeLenders('Credit Card', this)">Credit Card</button>
+      </div>
+      <div id="homeLendersList"></div>
+    </section>
+
+    <!-- TAB 2: DASHBOARD -->
+    <section id="view-dashboard" class="tab-view">
+      <div class="wallet-card">
+        <div style="font-size:11.5px; color:#94a3b8; font-weight:700;">REFERRAL WALLET BALANCE</div>
+        <div class="wallet-amt" id="walletBalance">₹0</div>
+        <div style="font-size:12px; color:#cbd5e1;">Har successful loan referral par <b>₹110</b> seedha aapke wallet me!</div>
+        <div class="ref-box">
+          <div>
+            <div style="font-size:10px; color:#94a3b8;">AAPKA REFERRAL CODE</div>
+            <div class="ref-code" id="userRefCode">LOGIN KAREIN</div>
+          </div>
+          <button class="btn-cibil" onclick="copyRefCode()">Copy</button>
+        </div>
+        <div class="share-row">
+          <button class="btn-wa" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
+          <button class="btn-cibil" style="background:rgba(255,255,255,0.15);" onclick="copyRefCode()">📋 Copy Code</button>
+        </div>
+      </div>
+      <div class="section-title"><span>My Matching & Applied Offers</span></div>
+      <div id="myApplicationsList">
+        <div class="lender-card" style="text-align:center; color:var(--ink-mid);">Abhi koi application nahi hai. Home par jaakar Apply karein!</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS (UPGRADED WITH FAQs & POLICIES) -->
+    <section id="view-settings" class="tab-view">
+      <div class="hero-card" style="padding:16px;">
+        <h2 id="setProfileName">Guest User</h2>
+        <p id="setProfileMeta">Account details dekhne ke liye login karein</p>
+      </div>
+
+      <div class="settings-card">
+        <div class="set-item" id="authActionRow" onclick="handleSettingsAuthAction()">
+          <div class="set-left"><span id="authActionIco">👤</span> <span id="authActionText">Create Account / Login</span></div>
+          <span>→</span>
+        </div>
+        <div class="set-item" onclick="openCibilModal()">
+          <div class="set-left"><span>📊</span> Check / Update CIBIL Score</div>
+          <span>→</span>
+        </div>
+        <div class="set-item" onclick="openEmiModal()">
+          <div class="set-left"><span>🧮</span> EMI Calculator</div>
+          <span>→</span>
+        </div>
+        <div class="set-item" onclick="openModal('faqModal')">
+          <div class="set-left"><span>❓</span> FAQs (Frequently Asked Questions)</div>
+          <span>→</span>
+        </div>
+        <div class="set-item" onclick="openModal('policyModal')">
+          <div class="set-left"><span>📄</span> Privacy Policy & Terms</div>
+          <span>→</span>
+        </div>
+        <div class="set-item" onclick="openModal('supportModal')">
+          <div class="set-left"><span>🎧</span> Help & Support (24x7)</div>
+          <span>→</span>
+        </div>
+        <div class="set-item" id="logoutRow" style="display:none; color:var(--danger);" onclick="logoutUser()">
+          <div class="set-left"><span>🚪</span> Logout</div>
+          <span>→</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-wrap">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="nav-ico">🏠</span><span>Home</span></button>
+      <button class="nav-btn" id="nav-dashboard" onclick="switchTab('dashboard')"><span class="nav-ico">📊</span><span>Dashboard</span></button>
+      <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')"><span class="nav-ico">⚙️</span><span>Settings</span></button>
+    </div>
+  </nav>
+
+  <!-- MODAL 1: LOGIN / CREATE ACCOUNT -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">Kanha Kredit Secure Login</h3>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">Login</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthMode('signup')">Create Account</button>
+      </div>
+      <div id="loginForm">
+        <div class="field"><label>Mobile Number *</label><input type="tel" id="logMob" maxlength="10" placeholder="10-digit mobile" /></div>
+        <div class="field"><label>Password *</label><input type="password" id="logPass" placeholder="Enter password" /></div>
+        <button class="btn-primary" onclick="performLogin()">Secure Login →</button>
+      </div>
+      <div id="signupForm" style="display:none;">
+        <div class="field"><label>Full Name *</label><input type="text" id="regName" placeholder="e.g. Rahul Sharma" /></div>
+        <div class="field"><label>Mobile Number *</label><input type="tel" id="regMob" maxlength="10" placeholder="10-digit mobile" /></div>
+        <div class="field"><label>Email ID *</label><input type="email" id="regEmail" placeholder="example@gmail.com" /></div>
+        <div class="field"><label>Create Password *</label><input type="password" id="regPass" placeholder="Minimum 6 characters" /></div>
+        <div class="field"><label>Referral Code (Optional - ₹110 Bonus)</label><input type="text" id="regRef" placeholder="e.g. KK1234" style="text-transform:uppercase;" /></div>
+        <button class="btn-primary" onclick="performSignup()">Create Secure Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHANGE PASSWORD -->
+  <div class="modal-overlay" id="changePassModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('changePassModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">🔒 Change Password</h3>
+      <div class="field"><label>Current Password *</label><input type="password" id="oldPass" placeholder="Purana password dalein" /></div>
+      <div class="field"><label>New Password *</label><input type="password" id="newPass" placeholder="Naya password (min 6 chars)" /></div>
+      <button class="btn-primary" onclick="performChangePassword()">Update Password →</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FAQs -->
+  <div class="modal-overlay" id="faqModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('faqModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">❓ Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <div class="faq-q">1. What loan products are available?</div>
+        <div class="faq-a">Kanha Kredit par 28+ Personal Loans, Business Loans, 5 Instant Credit Lines, aur 23+ Credit Cards available hain.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. Does applying guarantee approval?</div>
+        <div class="faq-a">Loan aur Card approval aapke CIBIL score, income aur bank/NBFC ke eligibility rules par nirbhar karta hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. Which documents will I need?</div>
+        <div class="faq-a">PAN Card, Aadhaar Card (mobile linked), aur pichle 3 mahine ka Bank Statement ya Salary Slip.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">4. How accurate is the EMI calculator?</div>
+        <div class="faq-a">Hamara EMI calculator standard banking formula par kaam karta hai aur aapko exact monthly kist dikhata hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">5. How does the ₹110 Referral work?</div>
+        <div class="faq-a">Apna referral code share karein. Jab aapka dost aapke code se account banakar loan complete karega, aapko ₹110 milenge.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PRIVACY POLICY & TERMS -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('policyModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">📄 Privacy Policy & Terms</h3>
+      <div class="support-box">
+        <b>1. Data Security:</b> Aapka password 256-bit SHA encryption se surakshit hai. Hum aapka data kisi third-party ko nahi bechte.<br/><br/>
+        <b>2. Lending Partner:</b> Kanha Kredit (Kanha Yujalash Pvt. Ltd.) ek digital loan aggregator / DSA platform hai jo aapko RBI-registered Banks aur NBFCs se jodta hai.<br/><br/>
+        <b>3. No Upfront Fees:</b> Kanha Kredit kisi bhi loan approval ke liye koi advance ya processing fee nahi leta hai.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: HELP & SUPPORT -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">🎧 Kanha Kredit Support</h3>
+      <div class="support-box">
+        <b>Company:</b> Kanha Yujalash Pvt. Ltd.<br/>
+        <b>Helpline:</b> +91 8109010056<br/>
+        <b>Email:</b> kanhayujalash@gmail.com<br/>
+        <b>Office:</b> Shop No. 01, Ward No. 16, Dongargarh, Rajnandgaon, CG
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <a href="tel:8109010056" class="btn-primary" style="text-align:center; text-decoration:none;">📞 Call Now</a>
+        <a href="https://wa.me/918109010056" target="_blank" class="btn-green" style="text-decoration:none; text-align:center;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CIBIL SCORE POP-UP -->
+  <div class="modal-overlay" id="cibilModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('cibilModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:4px;">Free CIBIL Score Check</h3>
+      
+      <div id="cibilStep1">
+        <p style="font-size:12.5px; color:var(--ink-mid); margin-bottom:14px;">PAN aur DOB daal kar turant apna score check karein.</p>
+        <div class="field"><label>PAN Number *</label><input type="text" id="cibilPan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;" /></div>
+        <div class="field"><label>Date of Birth *</label><input type="date" id="cibilDob" /></div>
+        <button class="btn-green" onclick="redirectCibilCheck()">Check Score Now →</button>
+      </div>
+
+      <div id="cibilStep2" style="display:none;">
+        <p style="font-size:12.5px; color:var(--ink-mid); margin-bottom:14px;">Score check karne ke baad apna CIBIL score yahan save karein taaki aapke naam ke aage dikhe:</p>
+        <div class="field"><label>Apna CIBIL Score Dalein (300 - 900) *</label><input type="number" id="cibilSaveInput" placeholder="e.g. 755" /></div>
+        <button class="btn-primary" onclick="saveManualCibil()">Save Score Permanently →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ELIGIBILITY & APPLY -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">Check Eligibility</h3>
+      <div class="field"><label>Category</label><select id="appCat"><option value="Personal Loan">Personal Loan</option><option value="Business Loan">Business Loan</option><option value="Credit Line">Credit Line</option><option value="Credit Card">Credit Card</option></select></div>
+      <div class="field"><label>Date of Birth *</label><input type="date" id="appDob" /></div>
+      <div class="field"><label>Employment Type</label><select id="appEmp"><option value="Salaried">Salaried</option><option value="Self-Employed">Self-Employed / Business</option><option value="Student">Student</option></select></div>
+      <div class="field"><label>Monthly Income (₹) *</label><input type="number" id="appInc" placeholder="e.g. 25000" /></div>
+      <div class="field"><label>CIBIL Score</label><select id="appCib"><option value="0">New to Credit (0)</option><option value="600">600 - 650</option><option value="650">650 - 700</option><option value="720">720 - 750</option><option value="760">750+</option></select></div>
+      <button class="btn-primary" onclick="submitEligibility()">Show Matching Lenders →</button>
+    </div>
+  </div>
+
+  <!-- MODAL 8: EMI CALCULATOR -->
+  <div class="modal-overlay" id="emiModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('emiModal')">✕</button>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:12px;">🧮 Loan EMI Calculator</h3>
+      <div class="field"><label>Loan Amount (₹)</label><input type="number" id="emiAmt" value="100000" oninput="calcEMI()" /></div>
+      <div class="field"><label>Interest Rate (% p.a.)</label><input type="number" id="emiRate" value="14" oninput="calcEMI()" /></div>
+      <div class="field"><label>Tenure (Months)</label><input type="number" id="emiMonths" value="12" oninput="calcEMI()" /></div>
+      <div style="background:var(--brand-soft); padding:14px; border-radius:12px; text-align:center; margin-top:10px;">
+        <div style="font-size:11px; color:var(--brand); font-weight:700;">MONTHLY EMI</div>
+        <div style="font-size:26px; font-weight:900; color:var(--brand-dark);" id="emiResult">₹8,979</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BACKEND_CONFIG = {
+      cibilCheckUrl: "https://sales.gromo.in/c/ETuWGYykECeEE_ReIz1lv?versionCode=null",
+      lenderUrls: {
+        "pl_poonawalla": "https://loan.gromo.in/pl/uyDic_scKZ",
+        "pl_incred": "https://loan.gromo.in/in/uyDic_scKZ",
+        "pl_moneyview": "https://loan.gromo.in/mv/uyDic_scKZ",
+        "pl_tez": "https://loan.gromo.in/tz/uyDic_scKZ",
+        "pl_fatakpay": "https://loan.gromo.in/fx/uyDic_scKZ",
+        "pl_ram": "https://loan.gromo.in/ra/uyDic_scKZ",
+        "pl_prefr": "https://loan.gromo.in/pf/uyDic_scKZ",
+        "pl_zapcash": "https://loan.gromo.in/xa/uyDic_scKZ",
+        "pl_brightloans": "https://loan.gromo.in/bq/uyDic_scKZ",
+        "pl_paisabox": "https://loan.gromo.in/vr/uyDic_scKZ",
+        "pl_hero": "https://loan.gromo.in/hf/uyDic_scKZ",
+        "pl_float": "https://loan.gromo.in/mx/uyDic_scKZ",
+        "pl_finnable": "https://loan.gromo.in/fn/uyDic_scKZ",
+        "pl_lendingplate": "https://loan.gromo.in/lp/uyDic_scKZ",
+        "pl_mpokket": "https://loan.gromo.in/mp/uyDic_scKZ",
+        "pl_unity": "https://loan.gromo.in/ut/uyDic_scKZ",
+        "pl_kreditbee": "https://loan.gromo.in/kb/uyDic_scKZ",
+        "pl_kissht": "https://loan.gromo.in/kh/uyDic_scKZ",
+        "pl_ring": "https://loan.gromo.in/rn/uyDic_scKZ",
+        "pl_asap": "https://loan.gromo.in/zz/uyDic_scKZ",
+        "pl_hdfcjumbo": "https://loan.gromo.in/hl/uyDic_scKZ",
+        "pl_bharatpe": "https://loan.gromo.in/bb/uyDic_scKZ",
+        "pl_idfc": "https://loan.gromo.in/lo/uyDic_scKZ",
+        "pl_credme": "https://loan.gromo.in/cw/uyDic_scKZ",
+        "pl_truebalance": "https://loan.gromo.in/tp/uyDic_scKZ",
+        "pl_freo": "https://loan.gromo.in/ox/uyDic_scKZ",
+        "pl_bijnor": "https://loan.gromo.in/lb/uyDic_scKZ",
+        "pl_creditsea": "https://loan.gromo.in/cj/uyDic_scKZ",
+        "bl_instavyapaar": "https://loan.gromo.in/yi/uyDic_scKZ",
+        "cl_bajaj": "https://loan.gromo.in/bf/uyDic_scKZ",
+        "cl_fatakpay": "https://loan.gromo.in/fz/uyDic_scKZ",
+        "cl_hdfc": "https://loan.gromo.in/he/uyDic_scKZ",
+        "cl_bharatpe": "https://loan.gromo.in/bo/uyDic_scKZ",
+        "cl_volt": "https://loan.gromo.in/v/uyDic_scKZ",
+        "cc_axisflipkart": "https://sales.gromo.in/ac/uyDic_scKZ",
+        "cc_axisneo": "https://sales.gromo.in/ack/uyDic_scKZ",
+        "cc_roarbank": "https://sales.gromo.in/rr/uyDic_scKZ",
+        "cc_indusind": "https://sales.gromo.in/di/uyDic_scKZ",
+        "cc_hdfcpixel": "https://sales.gromo.in/hpx/uyDic_scKZ",
+        "cc_kiwirupay": "https://sales.gromo.in/ky/uyDic_scKZ",
+        "cc_unigoldx": "https://sales.gromo.in/ug/uyDic_scKZ",
+        "cc_bob": "https://sales.gromo.in/co/uyDic_scKZ",
+        "cc_sbi": "https://sales.gromo.in/xs/uyDic_scKZ",
+        "cc_salaryse": "https://sales.gromo.in/ls/uyDic_scKZ",
+        "cc_cheqau": "https://sales.gromo.in/ca/uyDic_scKZ",
+        "cc_scapia": "https://sales.gromo.in/scp/uyDic_scKZ",
+        "cc_idfc": "https://sales.gromo.in/if/uyDic_scKZ",
+        "cc_kotakleague": "https://sales.gromo.in/kd/uyDic_scKZ",
+        "cc_sbisimplclick": "https://sales.gromo.in/bn/uyDic_scKZ",
+        "cc_yesnovio": "https://sales.gromo.in/yn/uyDic_scKZ",
+        "cc_yespopup": "https://sales.gromo.in/yp/uyDic_scKZ",
+        "cc_ausmall": "https://sales.gromo.in/auc/uyDic_scKZ",
+        "cc_idfchpcl": "https://sales.gromo.in/fl/uyDic_scKZ",
+        "cc_tataneu": "https://sales.gromo.in/tn/uyDic_scKZ",
+        "cc_kiwipnb": "https://sales.gromo.in/kw/uyDic_scKZ",
+        "cc_cashbacksbi": "https://sales.gromo.in/cz/uyDic_scKZ",
+        "cc_hdfc": "https://sales.gromo.in/hy/uyDic_scKZ"
+      }
+    };
+
+    const lenders = [
+      { id: "pl_poonawalla", name: "Poonawalla Fincorp", type: "Personal Loan", badge: "Up to ₹5L", minAge: 24, maxAge: 55, minInc: 25000, minCib: 720, isTop: true },
+      { id: "pl_moneyview", name: "Moneyview Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 21, maxAge: 57, minInc: 13500, minCib: 600, isTop: true },
+      { id: "pl_incred", name: "InCred Personal Loan", type: "Personal Loan", badge: "Up to ₹15L", minAge: 21, maxAge: 55, minInc: 15000, minCib: 650, isTop: true },
+      { id: "pl_kreditbee", name: "KreditBee Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 21, maxAge: 50, minInc: 10000, minCib: 0, isTop: true },
+      { id: "pl_tez", name: "Tez Credit Personal Loan", type: "Personal Loan", badge: "Up to ₹2.5L", minAge: 21, maxAge: 58, minInc: 18000, minCib: 0, isTop: false },
+      { id: "pl_fatakpay", name: "FatakPay Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 21, maxAge: 55, minInc: 15000, minCib: 650, isTop: false },
+      { id: "pl_ram", name: "Ram Fincorp Personal Loan", type: "Personal Loan", badge: "Up to ₹2L", minAge: 18, maxAge: 58, minInc: 18000, minCib: 700, isTop: false },
+      { id: "pl_prefr", name: "Prefr Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 22, maxAge: 55, minInc: 15000, minCib: 705, isTop: false },
+      { id: "pl_zapcash", name: "Zapcash Personal Loan", type: "Personal Loan", badge: "Up to ₹50K", minAge: 21, maxAge: 50, minInc: 0, minCib: 0, isTop: false },
+      { id: "pl_brightloans", name: "Brightloans Personal Loan", type: "Personal Loan", badge: "Up to ₹1L", minAge: 25, maxAge: 50, minInc: 30000, minCib: 0, isTop: false },
+      { id: "pl_paisabox", name: "Paisa Box Personal Loan", type: "Personal Loan", badge: "Up to ₹35K", minAge: 21, maxAge: 58, minInc: 18000, minCib: 600, isTop: false },
+      { id: "pl_hero", name: "Hero FinCorp Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 25, maxAge: 45, minInc: 25000, minCib: 720, isTop: false },
+      { id: "pl_float", name: "MyFloat Personal Loan", type: "Personal Loan", badge: "Up to ₹1L", minAge: 21, maxAge: 60, minInc: 35000, minCib: 0, isTop: false },
+      { id: "pl_finnable", name: "Finnable Personal Loan", type: "Personal Loan", badge: "Up to ₹10L", minAge: 21, maxAge: 60, minInc: 20000, minCib: 700, isTop: false },
+      { id: "pl_lendingplate", name: "Lendingplate Personal Loan", type: "Personal Loan", badge: "Up to ₹2.5L", minAge: 21, maxAge: 60, minInc: 20000, minCib: 600, isTop: false },
+      { id: "pl_mpokket", name: "mPokket Personal Loan", type: "Personal Loan", badge: "Students & Salaried", minAge: 18, maxAge: 45, minInc: 0, minCib: 0, isTop: false },
+      { id: "pl_unity", name: "Unity SFB Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 23, maxAge: 55, minInc: 20000, minCib: 680, isTop: false },
+      { id: "pl_kissht", name: "Kissht Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 21, maxAge: 59, minInc: 15000, minCib: 650, isTop: false },
+      { id: "pl_ring", name: "Ring Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 21, maxAge: 59, minInc: 15000, minCib: 650, isTop: false },
+      { id: "pl_asap", name: "ASAP Finance Personal Loan", type: "Personal Loan", badge: "Up to ₹3L", minAge: 21, maxAge: 60, minInc: 12000, minCib: 600, isTop: false },
+      { id: "pl_hdfcjumbo", name: "HDFC Insta Jumbo Loan", type: "Personal Loan", badge: "Up to ₹10L", minAge: 21, maxAge: 65, minInc: 25000, minCib: 720, isTop: false },
+      { id: "pl_bharatpe", name: "BharatPe Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 23, maxAge: 55, minInc: 25000, minCib: 0, isTop: false },
+      { id: "pl_idfc", name: "IDFC FIRST Personal Loan", type: "Personal Loan", badge: "Up to ₹10L", minAge: 25, maxAge: 60, minInc: 25000, minCib: 730, isTop: false },
+      { id: "pl_credme", name: "CredMe Personal Loan", type: "Personal Loan", badge: "Up to ₹1.5L", minAge: 24, maxAge: 56, minInc: 25000, minCib: 500, isTop: false },
+      { id: "pl_truebalance", name: "TrueBalance Personal Loan", type: "Personal Loan", badge: "Up to ₹2L", minAge: 18, maxAge: 58, minInc: 5000, minCib: 0, isTop: false },
+      { id: "pl_freo", name: "Freo Personal Loan", type: "Personal Loan", badge: "Up to ₹5L", minAge: 23, maxAge: 58, minInc: 20000, minCib: 710, isTop: false },
+      { id: "pl_bijnor", name: "Bijnor / Bizongo Loan", type: "Personal Loan", badge: "Short Term", minAge: 21, maxAge: 55, minInc: 10000, minCib: 0, isTop: false },
+      { id: "pl_creditsea", name: "CreditSea Personal Loan", type: "Personal Loan", badge: "Up to ₹3.6L", minAge: 21, maxAge: 60, minInc: 15000, minCib: 600, isTop: false },
+      { id: "bl_instavyapaar", name: "InstaVyapaar Business", type: "Business Loan", badge: "No Collateral", minAge: 21, maxAge: 65, minInc: 5000, minCib: 0, isTop: true },
+      { id: "cl_bajaj", name: "Bajaj Finserv Insta EMI", type: "Credit Line", badge: "Up to ₹3L", minAge: 21, maxAge: 65, minInc: 0, minCib: 0, isTop: true },
+      { id: "cl_bharatpe", name: "BharatPe Credit Line", type: "Credit Line", badge: "Up to ₹1L", minAge: 21, maxAge: 65, minInc: 10000, minCib: 600, isTop: true },
+      { id: "cl_fatakpay", name: "FatakPay Credit Line", type: "Credit Line", badge: "Limit ₹20K", minAge: 21, maxAge: 55, minInc: 10000, minCib: 600, isTop: false },
+      { id: "cl_hdfc", name: "HDFC Smart EMI Line", type: "Credit Line", badge: "Instant", minAge: 21, maxAge: 65, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cl_volt", name: "Volt Money (Against MF)", type: "Credit Line", badge: "Up to ₹5 Cr", minAge: 18, maxAge: 65, minInc: 0, minCib: 0, isTop: false },
+      { id: "cc_axisflipkart", name: "Axis Flipkart Credit Card", type: "Credit Card", badge: "5% Cashback", minAge: 21, maxAge: 60, minInc: 15000, minCib: 700, isTop: true },
+      { id: "cc_roarbank", name: "Roarbank UPI Credit Card", type: "Credit Card", badge: "No CIBIL Needed", minAge: 21, maxAge: 60, minInc: 0, minCib: 0, isTop: true },
+      { id: "cc_axisneo", name: "Axis Bank Neo Credit Card", type: "Credit Card", badge: "Lifetime Free", minAge: 21, maxAge: 60, minInc: 15000, minCib: 700, isTop: false },
+      { id: "cc_indusind", name: "IndusInd Platinum RuPay", type: "Credit Card", badge: "Lifetime Free", minAge: 21, maxAge: 60, minInc: 25000, minCib: 700, isTop: false },
+      { id: "cc_hdfcpixel", name: "HDFC Pixel Play Card", type: "Credit Card", badge: "Customizable", minAge: 21, maxAge: 60, minInc: 25000, minCib: 700, isTop: false },
+      { id: "cc_kiwirupay", name: "KIWI RuPay Credit Card", type: "Credit Card", badge: "Lifetime Free", minAge: 22, maxAge: 45, minInc: 25000, minCib: 720, isTop: false },
+      { id: "cc_unigoldx", name: "Uni Gold X Credit Card", type: "Credit Card", badge: "5% Cashback", minAge: 21, maxAge: 60, minInc: 25000, minCib: 730, isTop: false },
+      { id: "cc_bob", name: "Bank of Baroda Card", type: "Credit Card", badge: "Rewards", minAge: 21, maxAge: 65, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_sbi", name: "SBI Credit Card", type: "Credit Card", badge: "Instant Approval", minAge: 23, maxAge: 65, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_salaryse", name: "SalarySe Level Up Card", type: "Credit Card", badge: "UPI Credit", minAge: 21, maxAge: 60, minInc: 15000, minCib: 650, isTop: false },
+      { id: "cc_cheqau", name: "CheQ AU Credit Card", type: "Credit Card", badge: "Lifetime Free", minAge: 21, maxAge: 60, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_scapia", name: "Scapia Federal Card", type: "Credit Card", badge: "Zero Forex", minAge: 21, maxAge: 65, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_idfc", name: "IDFC FIRST Bank Card", type: "Credit Card", badge: "Lifetime Free", minAge: 21, maxAge: 60, minInc: 30000, minCib: 710, isTop: false },
+      { id: "cc_kotakleague", name: "Kotak League Platinum", type: "Credit Card", badge: "Lifetime Free", minAge: 21, maxAge: 65, minInc: 25000, minCib: 750, isTop: false },
+      { id: "cc_sbisimplclick", name: "SBI SimplyCLICK Card", type: "Credit Card", badge: "Online Rewards", minAge: 23, maxAge: 65, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_yesnovio", name: "YES BANK Novio Dual", type: "Credit Card", badge: "10% Coins", minAge: 25, maxAge: 65, minInc: 25000, minCib: 720, isTop: false },
+      { id: "cc_yespopup", name: "YES BANK Pop-Up Club", type: "Credit Card", badge: "Cashback", minAge: 21, maxAge: 60, minInc: 20000, minCib: 700, isTop: false },
+      { id: "cc_ausmall", name: "AU Small Finance Card", type: "Credit Card", badge: "Customizable", minAge: 21, maxAge: 65, minInc: 25000, minCib: 700, isTop: false },
+      { id: "cc_idfchpcl", name: "IDFC FIRST HPCL Card", type: "Credit Card", badge: "Fuel Savings", minAge: 21, maxAge: 70, minInc: 25000, minCib: 700, isTop: false },
+      { id: "cc_tataneu", name: "Tata Neu HDFC Card", type: "Credit Card", badge: "Up to 10% NeuCoins", minAge: 21, maxAge: 65, minInc: 25000, minCib: 720, isTop: false },
+      { id: "cc_kiwipnb", name: "KIWI PNB Credit Card", type: "Credit Card", badge: "Lifetime Free", minAge: 22, maxAge: 50, minInc: 25000, minCib: 720, isTop: false },
+      { id: "cc_cashbacksbi", name: "Cashback SBI Card", type: "Credit Card", badge: "5% Online", minAge: 23, maxAge: 65, minInc: 25000, minCib: 720, isTop: false },
+      { id: "cc_hdfc", name: "HDFC Bank Credit Card", type: "Credit Card", badge: "All-in-One", minAge: 21, maxAge: 65, minInc: 25000, minCib: 700, isTop: false }
+    ];
+
+    function getSafeUser() {
+      try {
+        if (localStorage.getItem("kk_logged_in") !== "true") return null;
+        return JSON.parse(localStorage.getItem("kk_user")) || null;
+      } catch (e) { return null; }
+    }
+    function saveSafeUser(u) {
+      try { localStorage.setItem("kk_user", JSON.stringify(u)); } catch (e) {}
+    }
+
+    async function hashPassword(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    let currentUser = getSafeUser();
+    let activeCategory = "All";
+
+    function showToast(msg, type = "") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show " + type;
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function initApp() {
+      handleSearch();
+      updateUIState();
+      calcEMI();
+      // Agar user CIBIL check karne bahar gaya tha aur page reload hua, toh Step 2 kholein
+      if (localStorage.getItem("kk_cibil_pending") === "true") {
+        openCibilModal(true);
+      }
+    }
+
+    function updateUIState() {
+      if (currentUser) {
+        const cibilBadge = currentUser.cibilScore ? `<span class="cibil-pill">CIBIL: ${currentUser.cibilScore}</span>` : "";
+        document.getElementById("homeWelcome").innerHTML = `Welcome, ${currentUser.name}! ${cibilBadge}`;
+        document.getElementById("setProfileName").innerHTML = `${currentUser.name} ${cibilBadge}`;
+        document.getElementById("setProfileMeta").textContent = `+91 ${currentUser.mobile} | ${currentUser.email}`;
+        document.getElementById("headerAuthBtn").textContent = "Logged In ✓";
+        document.getElementById("userRefCode").textContent = currentUser.myRefCode;
+        document.getElementById("walletBalance").textContent = "₹" + (currentUser.wallet || 0);
+        document.getElementById("authActionIco").textContent = "🔒";
+        document.getElementById("authActionText").textContent = "Change Password";
+        document.getElementById("logoutRow").style.display = "flex";
+      } else {
+        document.getElementById("homeWelcome").textContent = "Welcome to Kanha Kredit!";
+        document.getElementById("setProfileName").textContent = "Guest User";
+        document.getElementById("setProfileMeta").textContent = "Account details dekhne ke liye login karein";
+        document.getElementById("headerAuthBtn").textContent = "Login";
+        document.getElementById("userRefCode").textContent = "LOGIN KAREIN";
+        document.getElementById("walletBalance").textContent = "₹0";
+        document.getElementById("authActionIco").textContent = "👤";
+        document.getElementById("authActionText").textContent = "Create Account / Login";
+        document.getElementById("logoutRow").style.display = "none";
+      }
+    }
+
+    function handleSettingsAuthAction() {
+      if (currentUser) openModal("changePassModal");
+      else openAuthModal("signup");
+    }
+
+    async function performSignup() {
+      const name = document.getElementById("regName").value.trim();
+      const mob = document.getElementById("regMob").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value.trim();
+      const ref = document.getElementById("regRef").value.trim();
+
+      if (!name || !/^[6-9]\d{9}$/.test(mob) || !email.includes("@") || pass.length < 6) {
+        showToast("Sahi details aur min 6-char password dalein!", "error");
+        return;
+      }
+
+      const passHash = await hashPassword(pass);
+      const myRefCode = "KK" + mob.slice(-4) + Math.floor(10 + Math.random() * 90);
+      const bonus = ref ? 110 : 0;
+
+      currentUser = { name, mobile: mob, email, passHash, myRefCode, wallet: bonus, cibilScore: null };
+      saveSafeUser(currentUser);
+      localStorage.setItem("kk_logged_in", "true");
+      updateUIState();
+      closeModal("authModal");
+      showToast("Account Created! Pehle CIBIL Score check karein.", "success");
+      setTimeout(() => openCibilModal(), 500);
+    }
+
+    async function performLogin() {
+      const mob = document.getElementById("logMob").value.trim();
+      const pass = document.getElementById("logPass").value.trim();
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem("kk_user")); } catch (e) {}
+      const passHash = await hashPassword(pass);
+
+      if (saved && saved.mobile === mob && saved.passHash === passHash) {
+        currentUser = saved;
+        localStorage.setItem("kk_logged_in", "true");
+        updateUIState();
+        closeModal("authModal");
+        showToast("Welcome back, " + currentUser.name + "!", "success");
+        if (!currentUser.cibilScore) {
+          setTimeout(() => openCibilModal(), 500);
+        }
+      } else {
+        showToast("Galat mobile number ya password!", "error");
+      }
+    }
+
+    async function performChangePassword() {
+      const oldP = document.getElementById("oldPass").value.trim();
+      const newP = document.getElementById("newPass").value.trim();
+      if (newP.length < 6) { showToast("Naya password kam se kam 6 characters ka ho", "error"); return; }
+
+      const oldHash = await hashPassword(oldP);
+      if (oldHash !== currentUser.passHash) {
+        showToast("Purana password galat hai!", "error");
+        return;
+      }
+      currentUser.passHash = await hashPassword(newP);
+      saveSafeUser(currentUser);
+      closeModal("changePassModal");
+      showToast("Password successfully update ho gaya!", "success");
+    }
+
+    function openCibilModal(forceStep2 = false) {
+      if (forceStep2) {
+        document.getElementById("cibilStep1").style.display = "none";
+        document.getElementById("cibilStep2").style.display = "block";
+      } else {
+        document.getElementById("cibilStep1").style.display = "block";
+        document.getElementById("cibilStep2").style.display = "none";
+      }
+      openModal("cibilModal");
+    }
+
+    function redirectCibilCheck() {
+      const pan = document.getElementById("cibilPan").value.trim().toUpperCase();
+      if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) {
+        showToast("Sahi PAN number dalein (e.g. ABCDE1234F)", "error");
+        return;
+      }
+      localStorage.setItem("kk_cibil_pending", "true");
+      document.getElementById("cibilStep1").style.display = "none";
+      document.getElementById("cibilStep2").style.display = "block";
+      window.open(BACKEND_CONFIG.cibilCheckUrl, "_blank");
+    }
+
+    function saveManualCibil() {
+      const score = parseInt(document.getElementById("cibilSaveInput").value);
+      if (!score || score < 300 || score > 900) {
+        showToast("300 se 900 ke beech sahi score dalein!", "error");
+        return;
+      }
+      localStorage.removeItem("kk_cibil_pending");
+      if (!currentUser) {
+        closeModal("cibilModal");
+        openAuthModal("signup");
+        showToast("Score save karne ke liye pehle login karein", "error");
+        return;
+      }
+      currentUser.cibilScore = score;
+      saveSafeUser(currentUser);
+      updateUIState();
+      closeModal("cibilModal");
+      showToast("CIBIL Score (" + score + ") permanently save ho gaya!", "success");
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = lenders.filter(l => {
+        const matchCat = activeCategory === "All" || l.type === activeCategory;
+        return q.length > 0 ? (matchCat && l.name.toLowerCase().includes(q)) : (matchCat && l.isTop);
+      });
+      renderHomeLenders(filtered);
+    }
+
+    function filterHomeLenders(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      handleSearch();
+    }
+
+    function renderHomeLenders(list) {
+      const c = document.getElementById("homeLendersList");
+      c.innerHTML = "";
+      if (list.length === 0) {
+        c.innerHTML = `<div class="lender-card" style="text-align:center; color:var(--ink-mid);">Koi lender nahi mila.</div>`;
+        return;
+      }
+      list.forEach(item => {
+        c.innerHTML += `
+          <div class="lender-card">
+            <div class="lender-top"><div class="lender-name">${item.name}</div><div class="lender-badge">${item.badge}</div></div>
+            <div class="lender-desc">Category: ${item.type} • Min Income: ₹${item.minInc.toLocaleString("en-IN")}</div>
+            <button class="btn-primary" onclick="handleApplyClick('${item.type}')">Apply Now →</button>
+          </div>`;
+      });
+    }
+
+    function openHiddenLink(id) { window.open(BACKEND_CONFIG.lenderUrls[id] || BACKEND_CONFIG.cibilCheckUrl, "_blank"); }
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openAuthModal(mode) { openModal("authModal"); switchAuthMode(mode); }
+    function openEmiModal() { openModal("emiModal"); }
+    function switchAuthMode(m) {
+      document.getElementById("tabLogin").classList.toggle("active", m === "login");
+      document.getElementById("tabSignup").classList.toggle("active", m === "signup");
+      document.getElementById("loginForm").style.display = m === "login" ? "block" : "none";
+      document.getElementById("signupForm").style.display = m === "signup" ? "block" : "none";
+    }
+    function logoutUser() {
+      localStorage.removeItem("kk_logged_in");
+      localStorage.removeItem("kk_cibil_pending");
+      currentUser = null;
+      updateUIState();
+      switchTab("home");
+      showToast("Logged out successfully");
+    }
+    function handleApplyClick(cat) {
+      if (!currentUser) { openAuthModal("signup"); showToast("Apply karne ke liye pehle Account banayein", "error"); return; }
+      document.getElementById("appCat").value = cat;
+      openModal("applyModal");
+    }
+    function calculateAge(dobString) {
+      if (!dobString) return 25;
+      const dob = new Date(dobString);
+      return Math.abs(new Date(Date.now() - dob.getTime()).getUTCFullYear() - 1970);
+    }
+    function submitEligibility() {
+      const cat = document.getElementById("appCat").value;
+      const age = calculateAge(document.getElementById("appDob").value);
+      const inc = parseInt(document.getElementById("appInc").value) || 0;
+      const cib = parseInt(document.getElementById("appCib").value) || 0;
+      const matched = lenders.filter(l => l.type === cat && age >= l.minAge && age <= l.maxAge && inc >= l.minInc && cib >= l.minCib);
+      closeModal("applyModal");
+      if (matched.length === 0) { showToast("Koi lender match nahi hua.", "error"); return; }
+      const appList = document.getElementById("myApplicationsList");
+      appList.innerHTML = "";
+      matched.forEach(m => {
+        appList.innerHTML += `<div class="lender-card"><div class="lender-top"><div class="lender-name">${m.name}</div><div class="lender-badge" style="background:var(--accent-soft); color:var(--accent);">Eligible ✓</div></div><div class="lender-desc">${m.badge}</div><button class="btn-green" onclick="openHiddenLink('${m.id}')">Complete Application →</button></div>`;
+      });
+      switchTab("dashboard");
+      showToast(matched.length + " Matching Offers Found!", "success");
+    }
+    function calcEMI() {
+      const P = parseFloat(document.getElementById("emiAmt").value) || 0;
+      const r = (parseFloat(document.getElementById("emiRate").value) || 0) / 12 / 100;
+      const N = parseFloat(document.getElementById("emiMonths").value) || 1;
+      const emi = r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+      document.getElementById("emiResult").textContent = "₹" + Math.round(emi).toLocaleString("en-IN");
+    }
+    function copyRefCode() {
+      if (!currentUser) { openAuthModal("signup"); return; }
+      navigator.clipboard.writeText(currentUser.myRefCode);
+      showToast("Referral Code Copied!", "success");
+    }
+    function shareWhatsApp() {
+      if (!currentUser) { openAuthModal("signup"); return; }
+      window.open(`https://wa.me/?text=${encodeURIComponent("Kanha Kredit par instant loan payein! Code: " + currentUser.myRefCode)}`, "_blank");
+    }
+    initApp();
+  </script>
+</body>
+</html>
