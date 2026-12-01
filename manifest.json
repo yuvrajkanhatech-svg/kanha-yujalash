@@ -1,0 +1,21 @@
+{
+  "name": "Kanha Kredit — Loan & Credit App",
+  "short_name": "Kanha Kredit",
+  "start_url": "/apply.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#3730a3",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "1792573406918.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "1792573406918.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
