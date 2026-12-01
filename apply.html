@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kanha Kredit — Digital Lending & Financial App</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3730a3" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -424,6 +426,18 @@
 </head>
 <body>
 
+  <!-- PWA Install Banner -->
+  <div id="pwaInstallBanner" style="display:none; background:#1e1b4b; color:#fff; padding:10px 14px; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <img src="1792573406918.png" alt="KK" style="width:28px; height:28px; border-radius:6px; background:#fff; padding:2px;" />
+      <span><b>Kanha Kredit App</b> install karein</span>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button onclick="installPWA()" style="background:#059669; color:#fff; border:none; padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">Install</button>
+      <button onclick="document.getElementById('pwaInstallBanner').style.display='none'" style="background:transparent; color:#cbd5e1; border:none; font-size:16px; cursor:pointer;">✕</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Notification</div>
 
   <header class="app-header">
@@ -508,7 +522,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SETTINGS (UPGRADED WITH FAQs & POLICIES) -->
+    <!-- TAB 3: SETTINGS -->
     <section id="view-settings" class="tab-view">
       <div class="hero-card" style="padding:16px;">
         <h2 id="setProfileName">Guest User</h2>
@@ -854,7 +868,6 @@
       handleSearch();
       updateUIState();
       calcEMI();
-      // Agar user CIBIL check karne bahar gaya tha aur page reload hua, toh Step 2 kholein
       if (localStorage.getItem("kk_cibil_pending") === "true") {
         openCibilModal(true);
       }
@@ -1095,7 +1108,32 @@
       if (!currentUser) { openAuthModal("signup"); return; }
       window.open(`https://wa.me/?text=${encodeURIComponent("Kanha Kredit par instant loan payein! Code: " + currentUser.myRefCode)}`, "_blank");
     }
+
     initApp();
+
+    // PWA Service Worker & Install Popup Logic
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.style.display = "flex";
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("pwaInstallBanner").style.display = "none";
+        showToast("Kanha Kredit App installing...", "success");
+      }
+      deferredPrompt = null;
+    }
   </script>
 </body>
 </html>
